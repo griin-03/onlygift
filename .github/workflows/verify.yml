@@ -1,0 +1,24 @@
+name: Verify source snapshot
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - run: npm --prefix server ci --ignore-scripts --no-audit --no-fund
+      - run: node --check server/index.js && node --check server/routes/auth.js && node --check server/routes/wallet.js
+      - run: npx prisma validate
+        working-directory: server
+        env:
+          DATABASE_URL: mysql://local_user:local_password@localhost:3306/onlygift_local
