@@ -15,5 +15,6 @@ Public-only adaptations:
 - The payment webhook fails closed when its key is absent.
 - Developer bypass literals and embedded analytics identifiers are removed from templates.
 - Storefront background images use the portfolio placeholder, and its default API port matches the example backend.
+- The frontend lockfile includes the missing WASM support dependencies required by npm 10 / the Linux CI runner; application dependency declarations are unchanged.
 
 No production database was read or changed during preparation. No original deployment, remote or repository visibility was changed.
